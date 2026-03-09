@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infusion Capital — Evento Exclusivo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E2C97E;
+    --gold-dark: #9A7530;
+    --black: #080808;
+    --surface: #0F0F0F;
+    --surface-2: #161616;
+    --border: rgba(201,168,76,0.2);
+    --text: #F0EAD8;
+    --text-muted: rgba(240,234,216,0.5);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--black);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    animation: fadeDown 0.9s ease both;
+  }
+
+  .logo-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .logo-line::before,
+  .logo-line::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .logo-line::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .logo-diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .brand-name span {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .event-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+
+  .event-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .divider {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 28px auto;
+  }
+
+  .header-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-style: italic;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    max-width: 480px;
+  }
+
+  /* Card */
+  .form-card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 48px 44px 44px;
+    position: relative;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+  }
+
+  .form-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .section-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  /* Fields */
+  .field-group {
+    margin-bottom: 24px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    transition: color 0.3s;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field-input {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    letter-spacing: 0.04em;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .field-input::placeholder {
+    color: rgba(240,234,216,0.2);
+    font-weight: 300;
+  }
+
+  .field-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(201,168,76,0.15), inset 0 0 20px rgba(201,168,76,0.03);
+  }
+
+  .field-input:focus + .field-label,
+  .field-group:focus-within .field-label {
+    color: var(--gold-light);
+  }
+
+  select.field-input {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  select.field-input option {
+    background: #161616;
+    color: var(--text);
+  }
+
+  /* Amount section */
+  .amount-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .amount-btn {
+    background: var(--surface-2);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--text-muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+
+  .amount-btn:hover {
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold-light);
+  }
+
+  .amount-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .amount-custom-wrap {
+    position: relative;
+  }
+
+  .amount-prefix {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  .field-input.with-prefix {
+    padding-left: 28px;
+  }
+
+  /* Separator */
+  .form-separator {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 32px 0;
+  }
+
+  .form-separator::before,
+  .form-separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .form-separator span {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Submit */
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    background-size: 200% 100%;
+    background-position: right;
+    border: none;
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-position 0.5s, transform 0.2s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover {
+    background-position: left;
+    box-shadow: 0 4px 30px rgba(201,168,76,0.25);
+    transform: translateY(-1px);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  .submit-btn::after {
+    content: '→';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s, right 0.3s;
+  }
+
+  .submit-btn:hover::after {
+    opacity: 1;
+    right: 20px;
+  }
+
+  /* Privacy note */
+  .privacy-note {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .privacy-note a {
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding-bottom: 1px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+
+  .footer-logo-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .footer-logo-line::before,
+  .footer-logo-line::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .footer-diamond {
+    width: 5px;
+    height: 5px;
+    background: var(--gold-dark);
+    transform: rotate(45deg);
+  }
+
+  .footer-text {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(240,234,216,0.2);
+  }
+
+  /* Success state */
+  .success-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+    z-index: 10;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .success-overlay.visible {
+    display: flex;
+  }
+
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .success-icon::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .success-check {
+    width: 22px;
+    height: 22px;
+    stroke: var(--gold);
+    stroke-width: 1.5;
+    fill: none;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 0;
+    animation: drawCheck 0.6s 0.3s ease both;
+    stroke-linecap: round';
+    stroke-linejoin: round;
+  }
+
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .success-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    line-height: 2;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes drawCheck {
+    from { stroke-dashoffset: 40; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  @media (max-width: 540px) {
+    .form-card { padding: 36px 24px 32px; }
+    .field-row { grid-template-columns: 1fr; gap: 20px; }
+    .amount-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-line">
+      <div class="logo-diamond"></div>
+    </div>
+    <h1 class="brand-name">Infusion <span>Capital</span></h1>
+    <p class="event-tag">Evento Exclusivo de Inversión</p>
+    <p class="event-date">18 de Abril, 2025</p>
+    <div class="divider"></div>
+    <p class="header-tagline">Únete a una comunidad selecta de inversores comprometidos con el crecimiento sostenible.</p>
+  </header>
+
+  <!-- Form Card -->
+  <div class="form-card">
+
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-icon">
+        <svg class="success-check" viewBox="0 0 24 24">
+          <polyline points="4,12 9,17 20,6"/>
+        </svg>
+      </div>
+      <h2 class="success-title">Registro Confirmado</h2>
+      <p class="success-sub">
+        Bienvenido a Infusion Capital.<br>
+        En breve recibirás los detalles del evento<br>en tu correo electrónico.
+      </p>
+    </div>
+
+    <p class="section-label">Registro de Participación</p>
+
+    <form id="registrationForm" novalidate>
+
+      <!-- Name -->
+      <div class="field-row" style="margin-bottom: 24px;">
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label" for="firstName">Nombre</label>
+          <input class="field-input" type="text" id="firstName" placeholder="Carlos" required>
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+          <label class="field-label" for="lastName">Apellido</label>
+          <input class="field-input" type="text" id="lastName" placeholder="Rodríguez" required>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="field-group">
+        <label class="field-label" for="email">Correo Electrónico</label>
+        <input class="field-input" type="email" id="email" placeholder="carlos@empresa.com" required>
+      </div>
+
+      <!-- Phone -->
+      <div class="field-group">
+        <label class="field-label" for="phone">Teléfono</label>
+        <input class="field-input" type="tel" id="phone" placeholder="+1 (787) 000-0000">
+      </div>
+
+      <div class="form-separator">
+        <span>Participación de Inversión</span>
+      </div>
+
+      <!-- Investment -->
+      <div class="field-group">
+        <label class="field-label">Selecciona un monto</label>
+        <div class="amount-grid">
+          <button type="button" class="amount-btn" data-amount="5000">$5,000</button>
+          <button type="button" class="amount-btn" data-amount="10000">$10,000</button>
+          <button type="button" class="amount-btn" data-amount="25000">$25,000</button>
+          <button type="button" class="amount-btn" data-amount="50000">$50,000</button>
+          <button type="button" class="amount-btn" data-amount="100000">$100,000</button>
+          <button type="button" class="amount-btn" data-amount="custom">Otro</button>
+        </div>
+        <div class="amount-custom-wrap" id="customWrap" style="display:none">
+          <span class="amount-prefix">$</span>
+          <input class="field-input with-prefix" type="number" id="customAmount" placeholder="Monto personalizado" min="1000">
+        </div>
+        <input type="hidden" id="finalAmount" required>
+      </div>
+
+      <!-- How did you hear -->
+      <div class="field-group">
+        <label class="field-label" for="source">¿Cómo nos conociste?</label>
+        <select class="field-input" id="source">
+          <option value="" disabled selected>Selecciona una opción</option>
+          <option value="referral">Referido por un inversionista</option>
+          <option value="social">Redes sociales</option>
+          <option value="event">Evento anterior</option>
+          <option value="press">Prensa / Medios</option>
+          <option value="other">Otro</option>
+        </select>
+      </div>
+
+      <button type="submit" class="submit-btn">Confirmar Registro</button>
+
+    </form>
+
+    <p class="privacy-note">
+      Tu información es tratada con absoluta confidencialidad.<br>
+      Al registrarte aceptas nuestros <a href="#">términos y condiciones</a>.
+    </p>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo-line">
+      <div class="footer-diamond"></div>
+    </div>
+    <p class="footer-text">Infusion Capital &nbsp;·&nbsp; Evento Privado &nbsp;·&nbsp; Abril 2025</p>
+  </footer>
+
+</div>
+
+<script>
+  // Amount selection
+  const amountBtns = document.querySelectorAll('.amount-btn');
+  const customWrap = document.getElementById('customWrap');
+  const customAmountInput = document.getElementById('customAmount');
+  const finalAmount = document.getElementById('finalAmount');
+
+  amountBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      amountBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const val = btn.dataset.amount;
+      if (val === 'custom') {
+        customWrap.style.display = 'block';
+        finalAmount.value = '';
+        customAmountInput.focus();
+      } else {
+        customWrap.style.display = 'none';
+        finalAmount.value = val;
+      }
+    });
+  });
+
+  customAmountInput.addEventListener('input', () => {
+    finalAmount.value = customAmountInput.value;
+  });
+
+  // Form submit
+  const form = document.getElementById('registrationForm');
+  const successOverlay = document.getElementById('successOverlay');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName  = document.getElementById('lastName').value.trim();
+    const email     = document.getElementById('email').value.trim();
+    const amount    = finalAmount.value;
+
+    if (!firstName || !lastName || !email || !amount) {
+      // Shake animation on missing fields
+      [
+        { el: document.getElementById('firstName'), val: firstName },
+        { el: document.getElementById('lastName'),  val: lastName },
+        { el: document.getElementById('email'),     val: email },
+      ].forEach(({ el, val }) => {
+        if (!val) {
+          el.style.borderColor = 'rgba(220,80,80,0.6)';
+          el.style.boxShadow = '0 0 0 1px rgba(220,80,80,0.2)';
+          setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2000);
+        }
+      });
+      if (!amount) {
+        amountBtns.forEach(b => {
+          b.style.borderColor = 'rgba(220,80,80,0.4)';
+          setTimeout(() => { b.style.borderColor = ''; }, 2000);
+        });
+      }
+      return;
+    }
+
+    // Show success
+    successOverlay.classList.add('visible');
+  });
+</script>
+</body>
+</html>
